@@ -1,14 +1,55 @@
 from tkinter import *
+from random import choice
 
 class game:
     def __init__(self, master):
         self.master = master
         self.game_label()
+        self.game_frame()
+        self.key_frame()
+        self.high_score_label()
     
     score = 0
     def game_label(self):
         game_label = Label(self.master, text=f"Score: {score}", font=("Consolas", 30), height=1, width=70)
         game_label.pack()
+    
+    def high_score_label(self):
+        try:
+            with open ("C:\\uk p\\pro\\my projects\\high_score", "r") as file:
+                high_score = int(file.read())
+        except ValueError:
+            high_score = 0
+        high_score_label = Label(self.master,text= f"High Score: {high_score}", font=("consolas", 30), width= 70)
+        high_score_label.pack()
+
+    def key_frame(self):
+            list_of_keys = []
+            def moved_up():
+                field.move_up()
+            def moved_down():
+                field.move_down()
+            def moved_left():
+                field.move_left()
+            def moved_right():
+                field.move_right()
+            keys = Frame(self.master, bg="black")
+            up_key = Button(keys, text="up", font=("consolas", 20), width=7, command = moved_up)
+            up_key.grid(row=0, column=1)
+            list_of_keys.append(up_key)
+            down_key = Button(keys, text="down", font=("consolas", 20), width=7, command = moved_down)
+            down_key.grid(row=1, column=1)
+            list_of_keys.append(down_key)
+            left_key = Button(keys, text="left", font=("consolas", 20), width=7, command = moved_left)
+            left_key.grid(row=1, column=0)
+            list_of_keys.append(left_key)
+            right_key = Button(keys, text="right", font=("consolas", 20), width=7, command = moved_right)
+            right_key.grid(row=1, column=2)
+            list_of_keys.append(right_key)
+            keys.pack()
+
+with open ("C:\\uk p\\pro\\my projects\\high_score", "w") as file:
+    file.write(str(high_score)) 
 
 class Box:
     numbers = [2, 4]
@@ -380,40 +421,3 @@ class Field:
     windows.bind("s", move_down)
     windows.bind("a", move_left)
     windows.bind("d", move_right)
-
-    list_of_keys = []
-    def moved_up():
-        field.move_up()
-    def moved_down():
-        field.move_down()
-    def moved_left():
-        field.move_left()
-    def moved_right():
-        field.move_right()
-    keys = Frame(windows, bg="black")
-    up_key = Button(keys, text="up", font=("consolas", 20), width=7, command = moved_up)
-    up_key.grid(row=0, column=1)
-    list_of_keys.append(up_key)
-    down_key = Button(keys, text="down", font=("consolas", 20), width=7, command = moved_down)
-    down_key.grid(row=1, column=1)
-    list_of_keys.append(down_key)
-    left_key = Button(keys, text="left", font=("consolas", 20), width=7, command = moved_left)
-    left_key.grid(row=1, column=0)
-    list_of_keys.append(left_key)
-    right_key = Button(keys, text="right", font=("consolas", 20), width=7, command = moved_right)
-    right_key.grid(row=1, column=2)
-    list_of_keys.append(right_key)
-    keys.pack()
-
-try:
-    with open ("C:\\uk p\\pro\\my projects\\high_score", "r") as file:
-        high_score = int(file.read())
-except ValueError:
-    high_score = 0
-
-high_score_label = Label(self.master,text= f"High Score: {high_score}", font=("consolas", 30), width= 70)
-high_score_label.pack()
-
-
-with open ("C:\\uk p\\pro\\my projects\\high_score", "w") as file:
-    file.write(str(high_score))
