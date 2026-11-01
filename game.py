@@ -164,7 +164,6 @@ class Box:
                 if self.number == other.number:
                     self.__add__(other,self.master)
 
-
 class Field:
     def get_free_spaces(self):
         self.free_spaces = []
