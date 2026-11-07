@@ -110,7 +110,7 @@ class HighScores:
 class About:
     def __init__(self,master):
         self.master = master
-        body = "This is a game of 2048 created by Danison \nUkeme-Obong Umoh using Python, Tkinter, Random, \nand Json packages\n\nSimply start the game by clicking new game in \nmain menu and then choosing a level\n\nYou can view high scores in the high scores menu\n\nsee help for more information about the gameplay\n\nall rights reserved c"
+        body = "This is a game of 2048 created by Danison \nUkeme-Obong Umoh using Python, Tkinter, Random, \nand Json packages\n\nSimply start the game by clicking new game in \nmain menu and then choosing a level\n\nYou can view high scores in the high scores menu\n\nsee help for more information about the gameplay\n\nversion: v1.000.00.0\nall rights reserved c"
         self.text = Label(self.master, text= body, font= ("consolas",20), anchor= "w", justify= LEFT)
         self.text.pack()
         self.button = Button(self.master, text= "⌂", font= ("consolas", 20), command= self.menu)

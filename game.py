@@ -2,6 +2,7 @@ from tkinter import *
 from random import choice
 import json
 import main_menu
+from tkinter import messagebox
 
 
 class Box:
@@ -306,8 +307,9 @@ class Game:
                 self.high_score = int(self.init_high_score[0][self.level])
                 self.list_of_high_scores = self.init_high_score[1][self.level]
         except Exception as e:
-            print(e)
-            self.high_score = 0
+            self.init_high_score = [[0,0,0,0],[[],[0],[0],[0]]]
+            self.high_score = int(self.init_high_score[0][self.level])
+            self.list_of_high_scores = self.init_high_score[1][self.level]
 
         
         self.game_label = Label(self.master, text=f"Score: {self.score}", font=("Consolas", 30), height=1, width=50)
@@ -449,4 +451,4 @@ class Game:
                 data[1][self.level] = self.list_of_high_scores
                 json.dump(data, file, indent=4)
         except Exception as e:
-            print(e)
+            messagebox.showerror(title="Saving Error", message="Encoutered an error while trying to save high score.")
