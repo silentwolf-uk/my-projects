@@ -29,7 +29,7 @@ class NewGame:
         self.hard.grid(row= 2, column= 0, columnspan= 2)
         self.to_menu = Button(self.frame, text= "Main Menu", font= ("consolas",15), command= self.back_to_main_menu)
         self.to_menu.grid(row=3, column= 0)
-        self.exit_game = Button(self.frame, text= "Quit Game", font= ("consolas",15), command= quit)
+        self.exit_game = Button(self.frame, text= "Quit Game", font= ("consolas",15), command= self.master.quit)
         self.exit_game.grid(row= 3, column= 1)
         self.frame.pack()
 
@@ -78,8 +78,7 @@ class HighScores:
         all_scores.sort(key=lambda x: x[0], reverse=True)
         needed = all_scores[0:5]
 
-        all_label = LabelFrame(self.frame, bg="orange", bd=5, relief=SUNKEN, text="High Scores",
-                                labelanchor="n", font=("consolas", 20))
+        all_label = LabelFrame(self.frame, bg="orange", bd=5, relief=SUNKEN, text="High Scores", labelanchor="n", font=("consolas", 20))
         i = 1
         for high_score in needed:
             label = Label(all_label, text=f"{i}.{high_score[0]:^9} {high_score[1]:>6}", font=("consolas", 20), bg="orange")
@@ -92,8 +91,7 @@ class HighScores:
         self.frame = Frame(self.master, bg= "black", bd= 8, relief= SUNKEN)
         self.frame.pack()
         with open("high_score.json", "r") as file:
-            data = json.load(file)
-        self.high_score = data
+            self.high_score = json.load(file)
         self.easy_high_scores()
         self.medium_high_scores()
         self.hard_high_scores()
@@ -106,9 +104,8 @@ class HighScores:
     def back_to_main_menu(self):
         self.frame.destroy()
         menu = MainMenu(self.master)
-    @staticmethod
-    def quit_game():
-        quit()
+    def quit_game(self):
+        self.master.quit()
 
 class About:
     def __init__(self,master):
@@ -157,7 +154,7 @@ class MainMenu:
         self.frame.destroy()
 
     def quit_game(self):
-        quit()
+        self.master.quit()
 
     def __init__(self, master):
         self.master = master

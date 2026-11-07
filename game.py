@@ -414,7 +414,7 @@ class Game:
         self.end_game.destroy()
         menu = main_menu.MainMenu(self.master)
     def quit(self):
-        quit()
+        self.master.quit()
     def check_over(self):
         up_move = [True for field in self.fields if field.up_move() == True]
         down_move = [True for field in self.fields if field.down_move() == True]
