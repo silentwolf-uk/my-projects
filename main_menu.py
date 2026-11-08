@@ -170,4 +170,13 @@ class MainMenu:
         self.help.grid(row=4, column=0)
         self.quits = Button(self.frame, text= "Quit Game", font= ("consolas", 20), padx=7, pady=7, command= self.quit_game, width= 15)
         self.quits.grid(row=5, column=0)
-        self.frame.pack()
+        self.frame.update()
+        self.master.update()
+        y= master.winfo_height()/2 - self.frame.winfo_height()/2
+        x= master.winfo_width()/2 - self.frame.winfo_width()/2
+        self.frame.place(x=x, y= y)
+        self.frame.update()
+        self.master.update()
+        y= master.winfo_height()/2 - self.frame.winfo_height()/2
+        x= master.winfo_width()/2 - self.frame.winfo_width()/2
+        self.frame.place_configure(x=x,y=y)
