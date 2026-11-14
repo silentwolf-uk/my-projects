@@ -20,18 +20,28 @@ class NewGame:
         self.master = master
         self.father = father
         #space left in case of any method that could empty master(window)
-        self.frame = LabelFrame(master, text= "New Game",labelanchor= "n", font= ("consolas", 35), bg= "#ff00ff", bd= 8, relief= SUNKEN)
-        self.easy = Button(self.frame, text= "Level 1", font= ("consolas",20), command= self.easy, pady=7, padx=7, bg= "green", width= 14)
-        self.easy.grid(row= 0, column= 0, columnspan= 2)
-        self.medium = Button(self.frame, text= "Level 2", font= ("consolas",20), command= self.medium, pady=7, padx=7, bg= "yellow", width= 14)
-        self.medium.grid(row= 1, column= 0, columnspan= 2)
-        self.hard = Button(self.frame, text= "Level 3", font= ("consolas",20), command= self.hard, pady=7, padx=7, bg= "red", width= 14)
-        self.hard.grid(row= 2, column= 0, columnspan= 2)
-        self.to_menu = Button(self.frame, text= "Main Menu", font= ("consolas",15), command= self.back_to_main_menu)
-        self.to_menu.grid(row=3, column= 0)
-        self.exit_game = Button(self.frame, text= "Quit Game", font= ("consolas",15), command= self.master.quit)
-        self.exit_game.grid(row= 3, column= 1)
-        self.frame.pack()
+        self.frame = Frame(self.master, bg= "#ff00ff", relief= SUNKEN)
+        self.bg = PhotoImage(file= "back.png")
+        self.background = Label(self.frame, image=self.bg)
+        self.background.place(x=0, y= 0)
+        self.title = Label(self.frame, font= ("consolas", 50, "bold"), text= "NEW GAME", relief= "raised",bd=3, bg= "#afb5d8")
+        self.title.grid(row= 0, column= 0, columnspan=2)
+        self.easy = Button(self.frame, text= "Level 1", font= ("consolas",20), command= self.easy, pady=7, padx=7, bg= "green", width= 16)
+        self.easy.grid(row= 1, column= 0, columnspan= 2, padx = 11, pady = 11)
+        self.medium = Button(self.frame, text= "Level 2", font= ("consolas",20), command= self.medium, pady=7, padx=7, bg= "yellow", width= 16)
+        self.medium.grid(row= 2, column= 0, columnspan= 2, padx = 11, pady = 11)
+        self.hard = Button(self.frame, text= "Level 3", font= ("consolas",20), command= self.hard, pady=7, padx=7, bg= "red", width= 16)
+        self.hard.grid(row= 3, column= 0, columnspan= 2, padx = 11, pady = 11)
+        self.to_menu = Button(self.frame, text= "Main Menu", font= ("consolas",15), command= self.back_to_main_menu, background= "#4f34fd")
+        self.to_menu.grid(row=4, column= 0, padx = 1, pady = 1)
+        self.exit_game = Button(self.frame, text= "Quit Game", font= ("consolas",15), command= self.master.quit, background= "#a00c0c")
+        self.exit_game.grid(row= 4, column= 1, padx = 1, pady = 1)
+        self.frame.place(x= 0, y= 0)
+        self.frame.update()
+        self.master.update()
+        y= self.master.winfo_height()/2 - self.frame.winfo_height()/2
+        x= self.master.winfo_width()/2 - self.frame.winfo_width()/2
+        self.frame.place_configure(x=x,y=y)
 
 class HighScores:
     def easy_high_scores(self):
@@ -159,24 +169,25 @@ class MainMenu:
     def __init__(self, master):
         self.master = master
         #space left in case of any method that could empty master(window)
-        self.frame = LabelFrame(master, text= "Main Menu",labelanchor= "n", font= ("consolas", 30), bg= "white", bd= 8, relief= SUNKEN)
-        self.new_game = Button(self.frame, text= "New Game", font= ("consolas", 20), pady= 7, padx= 7, command = self.new_game, width= 15)
-        self.new_game.grid(row=1, column=0)
-        self.high_score = Button(self.frame, text= "High Scores", font= ("consolas", 20), padx=7, pady=7, command= self.access_high_scores, width= 15)
-        self.high_score.grid(row=2, column=0)
-        self.abouts = Button(self.frame, text= "About", font= ("consolas", 20), padx=7, pady=7, command= self.about, width= 15)
-        self.abouts.grid(row=3, column=0)
-        self.help = Button(self.frame, text= "Help", font= ("consolas", 20), padx=7, pady=7, command= self.help, width= 15)
-        self.help.grid(row=4, column=0)
-        self.quits = Button(self.frame, text= "Quit Game", font= ("consolas", 20), padx=7, pady=7, command= self.quit_game, width= 15)
-        self.quits.grid(row=5, column=0)
+        self.frame = Frame(master, background="#b81111", relief= SUNKEN)
+        self.bg = PhotoImage(file= "back.png")
+        self.background = Label(self.frame, image=self.bg)
+        self.background.place(x=0, y= 0)
+        self.title = Label(self.frame, font= ("consolas", 50, "bold"), text= "Main Menu", relief= "raised",bd=3, bg= "#afb5d8")
+        self.title.grid(row= 0, column= 0)
+        self.new_game = Button(self.frame, text= "New Game", font= ("consolas", 20), pady= 7, padx= 7, command = self.new_game, width= 15, background= "#1ea00c")
+        self.new_game.grid(row=2, column=0, padx=11, pady=11)
+        self.high_score = Button(self.frame, text= "High Scores", font= ("consolas", 20), padx=7, pady=7, command= self.access_high_scores, width= 15, background= "#78595d")
+        self.high_score.grid(row=3, column=0, padx=11, pady=11)
+        self.abouts = Button(self.frame, text= "About", font= ("consolas", 20), padx=7, pady=7, command= self.about, width= 15, background= "#467356")
+        self.abouts.grid(row=4, column=0, padx=11, pady=11)
+        self.help = Button(self.frame, text= "Help", font= ("consolas", 20), padx=7, pady=7, command= self.help, width= 15, background= "#342134")
+        self.help.grid(row=5, column=0, padx=11, pady=11)
+        self.quits = Button(self.frame, text= "Quit Game", font= ("consolas", 20), padx=7, pady=7, command= self.quit_game, width= 15, background= "#a00c0c")
+        self.quits.grid(row=6, column=0, padx=11, pady=11)
+        self.frame.place(x= 0, y= 0)
         self.frame.update()
         self.master.update()
-        y= master.winfo_height()/2 - self.frame.winfo_height()/2
-        x= master.winfo_width()/2 - self.frame.winfo_width()/2
-        self.frame.place(x=x, y= y)
-        self.frame.update()
-        self.master.update()
-        y= master.winfo_height()/2 - self.frame.winfo_height()/2
-        x= master.winfo_width()/2 - self.frame.winfo_width()/2
+        y= self.master.winfo_height()/2 - self.frame.winfo_height()/2
+        x= self.master.winfo_width()/2 - self.frame.winfo_width()/2
         self.frame.place_configure(x=x,y=y)
