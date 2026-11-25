@@ -99,7 +99,6 @@ class HighScores:
     def __init__(self, master):
         self.master = master
         self.frame = Frame(self.master, bg= "black", bd= 8, relief= SUNKEN)
-        self.frame.pack()
         with open("high_score.json", "r") as file:
             self.high_score = json.load(file)
         self.easy_high_scores()
@@ -110,6 +109,12 @@ class HighScores:
         self.menu.grid(row= 2, column=0)
         self.quit = Button(self.frame, text= "Quit Game", command= self.quit_game)
         self.quit.grid(row= 2, column=1)
+        self.frame.place(x= 0, y= 0)
+        self.frame.update()
+        self.master.update()
+        y= self.master.winfo_height()/2 - self.frame.winfo_height()/2
+        x= self.master.winfo_width()/2 - self.frame.winfo_width()/2
+        self.frame.place_configure(x=x,y=y)
 
     def back_to_main_menu(self):
         self.frame.destroy()
