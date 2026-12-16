@@ -36,12 +36,7 @@ class NewGame:
         self.to_menu.grid(row=4, column= 0, padx = 1, pady = 1)
         self.exit_game = Button(self.frame, text= "Quit Game", font= ("consolas",15), command= self.master.quit, background= "#a00c0c")
         self.exit_game.grid(row= 4, column= 1, padx = 1, pady = 1)
-        self.frame.place(x= 0, y= 0)
-        self.frame.update()
-        self.master.update()
-        y= self.master.winfo_height()/2 - self.frame.winfo_height()/2
-        x= self.master.winfo_width()/2 - self.frame.winfo_width()/2
-        self.frame.place_configure(x=x,y=y)
+        self.frame.place(relx= 0.5, rely= 0.5, anchor= CENTER)
 
 class HighScores:
     def easy_high_scores(self):
@@ -109,12 +104,7 @@ class HighScores:
         self.menu.grid(row= 2, column=0)
         self.quit = Button(self.frame, text= "Quit Game", command= self.quit_game)
         self.quit.grid(row= 2, column=1)
-        self.frame.place(x= 0, y= 0)
-        self.frame.update()
-        self.master.update()
-        y= self.master.winfo_height()/2 - self.frame.winfo_height()/2
-        x= self.master.winfo_width()/2 - self.frame.winfo_width()/2
-        self.frame.place_configure(x=x,y=y)
+        self.frame.place(relx= 0.5, rely= 0.5, anchor= CENTER)
 
     def back_to_main_menu(self):
         self.frame.destroy()
@@ -139,15 +129,16 @@ class About:
 class Help:
     def __init__(self, master):
         self.master = master
+        self.frame = Frame(self.master)
         body = "The game is played by using the arrow keys or\nw,a,s,d or the buttons on the screen to move the \ntiles When two tiles with the same number touch, \nthey merge into one!\n\nThe goal of the game is to create a tile with the \nnumber 8192 and defeat your high score!\n\nlevel 1 has 1 field, level 2 has 2 fields, and\nlevel 3 has 3 fields\nThe game is over when there are no more valid           \nmoves left\nwhile controlling more than one field, all the \nfields must be able to move in the given direction\n\nYou can view high scores in the high scores menu\n\nsee about for some information about the game\n\nall rights reserved c"
-        self.text = Label(self.master, text= body, font= ("consolas",20), anchor= "w", justify= LEFT)
+        self.text = Message(self.frame, text= body, font= ("consolas",20), anchor= "w", justify= LEFT)
         self.text.pack()
-        self.button = Button(self.master, text= "⌂", font= ("consolas", 20), command= self.menu)
-        self.master.update()
-        self.button.place(x= self.master.winfo_width() - 40, y= 0)
+        self.button = Button(self.frame, text= "⌂", font= ("consolas", 20), command= self.menu)
+        self.frame.update()
+        self.button.place(relx= 0.95, rely= 0.01)
+        self.frame.place(relx= 0.5, rely= 0.5, anchor= CENTER)
     def menu(self):
-        self.text.destroy()
-        self.button.destroy()
+        self.frame.destroy()
         menu = MainMenu(self.master)
 
 class MainMenu:
@@ -190,9 +181,4 @@ class MainMenu:
         self.help.grid(row=5, column=0, padx=11, pady=11)
         self.quits = Button(self.frame, text= "Quit Game", font= ("consolas", 20), padx=7, pady=7, command= self.quit_game, width= 15, background= "#a00c0c")
         self.quits.grid(row=6, column=0, padx=11, pady=11)
-        self.frame.place(x= 0, y= 0)
-        self.frame.update()
-        self.master.update()
-        y= self.master.winfo_height()/2 - self.frame.winfo_height()/2
-        x= self.master.winfo_width()/2 - self.frame.winfo_width()/2
-        self.frame.place_configure(x=x,y=y)
+        self.frame.place(relx= 0.5, rely= 0.5, anchor= CENTER)
