@@ -10,7 +10,7 @@ class Board:
         for i in range(8):
             for j in range(8):
                 colour = "yellow" if (i+j)%2==0 else "brown"
-                box = Label(self.frame, bg= colour, height=2, width=5, font=("consolas", 20))
+                box = Label(self.frame, bg= colour, height=2, width=5, font=("consolas", 20),fg= "green")
                 box.grid(row=i, column=j)
                 self.frames[i].append(box)
                 box.update()

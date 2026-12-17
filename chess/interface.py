@@ -2,7 +2,7 @@ from game_play import *
 
 window = Tk()
 window.title("Real Chess")
-window.geometry("800x600")
+window.geometry("800x600+10+10")
 window.configure(background="#F0D9B5")
 
 class MainMenu:
