@@ -16,6 +16,7 @@ class Board:
                 box.update()
         self.frame.pack()
 
+
 class Game:
     def __init__(self, master):
         self.master = master
