@@ -107,11 +107,12 @@ class BlackPawn(BlackPiece):
     def target_box(self, event):
         tar = event.widget.grid_info()
         self.face.grid_configure(row= tar['row'],column= tar['column'])
+        self.x, self.y = tar['row'], tar['column']
         for line in self.board.frames:
             for box in line:
                 box.configure(text= "")
                 box.unbind("<Button-1>")
-                
+
 
 
 class BlackRook(BlackPiece):
